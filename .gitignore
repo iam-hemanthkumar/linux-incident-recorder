@@ -1,0 +1,16 @@
+# Generated incident reports (may contain sensitive data)
+reports/
+
+# Log files
+*.log
+
+# Private settings and secrets
+.env
+*.local.conf
+*.pem
+*.key
+
+# Editor and system files
+*.swp
+*~
+.DS_Store
