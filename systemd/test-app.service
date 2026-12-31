@@ -1,0 +1,11 @@
+[Unit]
+Description=Test app for Linux Incident Recorder
+
+[Service]
+Type=simple
+user=hemanth
+ExecStart=/home/hemanth/projects/linux-project/incident-recorder/src/test-app.sh
+Restart=no
+
+[Install]
+WantedBy=multi-user.target
