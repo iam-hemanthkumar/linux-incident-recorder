@@ -1,0 +1,139 @@
+==== SERVICE STATUS ====
+× test-app.service - Test app for Linux Incident Recorder
+     Loaded: loaded (/etc/systemd/system/test-app.service; disabled; preset: enabled)
+     Active: failed (Result: signal) since Fri 2027-01-01 05:58:29 UTC; 13min ago
+   Duration: 1min 21.136s
+ Invocation: 14fb88a6c88d477988878a6114a1327c
+   Main PID: 4205 (code=killed, signal=KILL)
+   Mem peak: 3.1M
+        CPU: 256ms
+
+Jan 01 05:58:08 server test-app.sh[4205]: app is running and time: 11:28:08 IST
+Jan 01 05:58:13 server test-app.sh[4205]: app is running and time: 11:28:13 IST
+Jan 01 05:58:18 server test-app.sh[4205]: app is running and time: 11:28:18 IST
+Jan 01 05:58:23 server test-app.sh[4205]: app is running and time: 11:28:23 IST
+Jan 01 05:58:28 server test-app.sh[4205]: app is running and time: 11:28:28 IST
+Jan 01 05:58:29 server systemd[1]: test-app.service: Sent signal SIGKILL to main process 4205 (test-app.sh) on client request.
+Jan 01 05:58:29 server systemd[1]: test-app.service: Killed unit cgroup '/system.slice/test-app.service' with SIGKILL on client request.
+Jan 01 05:58:29 server systemd[1]: test-app.service: Main process exited, code=killed, status=9/KILL
+Jan 01 05:58:29 server systemd[1]: test-app.service: Failed with result 'signal'.
+Jan 01 05:58:29 server systemd[1]: test-app.service: Triggering OnFailure= dependencies.
+
+==== RECENT LOGS ====
+Jan 01 05:57:18 server test-app.sh[4205]: app is running and time: 11:27:18 IST
+Jan 01 05:57:23 server test-app.sh[4205]: app is running and time: 11:27:23 IST
+Jan 01 05:57:28 server test-app.sh[4205]: app is running and time: 11:27:28 IST
+Jan 01 05:57:33 server test-app.sh[4205]: app is running and time: 11:27:33 IST
+Jan 01 05:57:38 server test-app.sh[4205]: app is running and time: 11:27:38 IST
+Jan 01 05:57:43 server test-app.sh[4205]: app is running and time: 11:27:43 IST
+Jan 01 05:57:48 server test-app.sh[4205]: app is running and time: 11:27:48 IST
+Jan 01 05:57:53 server test-app.sh[4205]: app is running and time: 11:27:53 IST
+Jan 01 05:57:58 server test-app.sh[4205]: app is running and time: 11:27:58 IST
+Jan 01 05:58:03 server test-app.sh[4205]: app is running and time: 11:28:03 IST
+Jan 01 05:58:08 server test-app.sh[4205]: app is running and time: 11:28:08 IST
+Jan 01 05:58:13 server test-app.sh[4205]: app is running and time: 11:28:13 IST
+Jan 01 05:58:18 server test-app.sh[4205]: app is running and time: 11:28:18 IST
+Jan 01 05:58:23 server test-app.sh[4205]: app is running and time: 11:28:23 IST
+Jan 01 05:58:28 server test-app.sh[4205]: app is running and time: 11:28:28 IST
+Jan 01 05:58:29 server systemd[1]: test-app.service: Sent signal SIGKILL to main process 4205 (test-app.sh) on client request.
+Jan 01 05:58:29 server systemd[1]: test-app.service: Killed unit cgroup '/system.slice/test-app.service' with SIGKILL on client request.
+Jan 01 05:58:29 server systemd[1]: test-app.service: Main process exited, code=killed, status=9/KILL
+Jan 01 05:58:29 server systemd[1]: test-app.service: Failed with result 'signal'.
+Jan 01 05:58:29 server systemd[1]: test-app.service: Triggering OnFailure= dependencies.
+
+==== MEMORY ====
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       638Mi       6.7Gi       3.9Mi       484Mi       7.0Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+==== DISK ====
+Filesystem      Size  Used Avail Use% Mounted on
+none            3.9G     0  3.9G   0% /usr/lib/modules/6.6.114.1-microsoft-standard-WSL2
+none            3.9G  4.0K  3.9G   1% /mnt/wsl
+drivers         460G  140G  320G  31% /usr/lib/wsl/drivers
+/dev/sdd       1007G   14G  943G   2% /
+none            3.9G   80K  3.9G   1% /mnt/wslg
+none            3.9G     0  3.9G   0% /usr/lib/wsl/lib
+rootfs          3.8G  2.8M  3.8G   1% /init
+none            3.9G  928K  3.8G   1% /run
+none            3.9G     0  3.9G   0% /run/lock
+none            3.9G     0  3.9G   0% /run/shm
+none            3.9G   80K  3.9G   1% /mnt/wslg/versions.txt
+none            3.9G   80K  3.9G   1% /mnt/wslg/doc
+C:\             460G  140G  320G  31% /mnt/c
+tmpfs           3.9G     0  3.9G   0% /tmp
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+snapfuse        106M  106M     0 100% /snap/core/17292
+snapfuse         64M   64M     0 100% /snap/core20/2922
+snapfuse         64M   64M     0 100% /snap/core20/3015
+snapfuse         75M   75M     0 100% /snap/core22/3177
+snapfuse         74M   74M     0 100% /snap/core22/2955
+snapfuse        128K  128K     0 100% /snap/hello/42
+snapfuse        128K  128K     0 100% /snap/hi/6
+snapfuse         45M   45M     0 100% /snap/snapd/28254
+snapfuse         33M   33M     0 100% /snap/snapd/28332
+snapfuse        4.5M  4.5M     0 100% /snap/tree/54
+snapfuse        4.5M  4.5M     0 100% /snap/tree/68
+none            1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs           779M   12K  779M   1% /run/user/1000
+
+==== INODE ====
+Filesystem       Inodes   IUsed    IFree IUse% Mounted on
+none             996235       5   996230    1% /usr/lib/modules/6.6.114.1-microsoft-standard-WSL2
+none             996235       2   996233    1% /mnt/wsl
+drivers             999 -999001  1000000     - /usr/lib/wsl/drivers
+/dev/sdd       67108864  268983 66839881    1% /
+none             996235      23   996212    1% /mnt/wslg
+none             996235       5   996230    1% /usr/lib/wsl/lib
+rootfs           994983      12   994971    1% /init
+none             996235     656   995579    1% /run
+none             996235       2   996233    1% /run/lock
+none             996235       1   996234    1% /run/shm
+none             996235      52   996183    1% /mnt/wslg/versions.txt
+none             996235      52   996183    1% /mnt/wslg/doc
+C:\                 999 -999001  1000000     - /mnt/c
+tmpfs           1048576      11  1048565    1% /tmp
+none               1024       1     1023    1% /run/credentials/systemd-journald.service
+none               1024       1     1023    1% /run/credentials/systemd-resolved.service
+snapfuse          13001   13001        0  100% /snap/core/17292
+snapfuse          11911   11911        0  100% /snap/core20/2922
+snapfuse          11901   11901        0  100% /snap/core20/3015
+snapfuse          14207   14207        0  100% /snap/core22/3177
+snapfuse          14209   14209        0  100% /snap/core22/2955
+snapfuse            143     143        0  100% /snap/hello/42
+snapfuse              8       8        0  100% /snap/hi/6
+snapfuse            622     622        0  100% /snap/snapd/28254
+snapfuse            623     623        0  100% /snap/snapd/28332
+snapfuse            627     627        0  100% /snap/tree/54
+snapfuse            627     627        0  100% /snap/tree/68
+none               1024       1     1023    1% /run/credentials/getty@tty1.service
+tmpfs            199247      51   199196    1% /run/user/1000
+
+==== PORTS ====
+Netid State  Recv-Q Send-Q  Local Address:Port  Peer Address:PortProcess
+udp   UNCONN 0      0          127.0.0.54:53         0.0.0.0:*          
+udp   UNCONN 0      0       127.0.0.53%lo:53         0.0.0.0:*          
+udp   UNCONN 0      0      10.255.255.254:53         0.0.0.0:*          
+udp   UNCONN 0      0           127.0.0.1:323        0.0.0.0:*          
+udp   UNCONN 0      0           127.0.0.1:323        0.0.0.0:*          
+udp   UNCONN 0      0               [::1]:323           [::]:*          
+udp   UNCONN 0      0               [::1]:323           [::]:*          
+tcp   LISTEN 0      4096        127.0.0.1:44571      0.0.0.0:*          
+tcp   LISTEN 0      4096       127.0.0.54:53         0.0.0.0:*          
+tcp   LISTEN 0      4096    127.0.0.53%lo:53         0.0.0.0:*          
+tcp   LISTEN 0      1000   10.255.255.254:53         0.0.0.0:*          
+
+==== TOP 10 PROCESSES ====
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root         442  0.0  1.0 3165340 84792 ?       Ssl  02:36   0:04 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+root         323  0.2  0.6 2463648 53028 ?       Ssl  02:36   0:26 /usr/bin/containerd
+root         275  0.0  0.5 2407432 45324 ?       Ssl  02:36   0:03 /usr/lib/snapd/snapd
+root         337  0.0  0.4 123480 32308 ?        Ssl  02:36   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+root         272  0.0  0.3  44200 29692 ?        Ss   02:36   0:00 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers
+root          50  0.0  0.2  50412 17316 ?        S<s  02:36   0:01 /usr/lib/systemd/systemd-journald
+root           1  0.0  0.1  24696 15608 ?        Ss   02:36   0:04 /usr/lib/systemd/systemd --system --deserialize=70
+systemd+      89  0.0  0.1  22292 14256 ?        Ss   02:36   0:00 /usr/lib/systemd/systemd-resolved
+user      860  0.0  0.1  22336 13228 ?        Ss   02:36   0:00 /usr/lib/systemd/systemd --user --deserialize=8
+
+==== COLLECTION COMPLETE ====
