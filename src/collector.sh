@@ -34,4 +34,26 @@ systemctl status "$service_name" --no-pager >> "$report_file" 2>&1 || true
 printf '\n==== RECENT LOGS ====\n' >> "$report_file"
 journalctl -u "$service_name" -n 20 >> "$report_file" 2>&1 || true
 
+# MEMORY SECTION
+printf '\n==== MEMORY ====\n' >> "$report_file"
+free -h >> "$report_file" 2>&1 || true
+
+# DISK SECTION
+printf '\n==== DISK ====\n' >> "$report_file"
+df -h >> "$report_file" 2>&1 || true
+
+# INODE SECTION
+printf '\n==== INODE ====\n' >> "$report_file"
+df -i >> "$report_file" 2>&1 || true
+
+# PORTS SECTION
+printf '\n==== PORTS ====\n' >> "$report_file"
+ss -tulpn >> "$report_file" 2>&1 || true
+
+# TOP PROCESSES SECTION
+printf '\n==== TOP 10 PROCESSES ====\n' >> "$report_file"
+ps aux --sort=-%mem | head -n 10 >> "$report_file" 2>&1 || true
+
+printf '\n==== COLLECTION COMPLETE ====\n' >> "$report_file"
+
 echo "Report saved: $report_file"
