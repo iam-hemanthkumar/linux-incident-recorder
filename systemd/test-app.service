@@ -3,7 +3,7 @@ Description=Test app for Linux Incident Recorder
 
 [Service]
 Type=simple
-user=hemanth
+User=hemanth
 ExecStart=/home/hemanth/projects/linux-project/incident-recorder/src/test-app.sh
 Restart=no
 
