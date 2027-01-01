@@ -3,19 +3,11 @@
 A Bash and systemd tool that automatically captures diagnostic evidence when a Linux service fails.
 
 ## Why
-After a service fails, useful evidence is spread across several places and can be lost. This tool collects it into one timestamped report, without anyone having to run commands by hand.
+After a service fails, useful evidence is spread across several places and can be lost. This tool collects it into one timestamped report.
 
 ## How It Works
 ```text
-Service fails
-   ↓
-systemd OnFailure=
-   ↓
-collector@<service>.service
-   ↓
-src/collector.sh <service>
-   ↓
-reports/<service>_<date>_<time>.txt
+Service fails → OnFailure= → collector@<service> → collector.sh → report
 ```
 
 ## What It Collects
@@ -31,56 +23,45 @@ reports/<service>_<date>_<time>.txt
 ## Project Structure
 ```text
 ├── src/
-│   ├── collector.sh          # collects the evidence
-│   └── test-app.sh           # test application to break on purpose
+│   ├── collector.sh
+│   └── test-app.sh
 ├── systemd/
-│   ├── test-app.service      # runs the test application
-│   └── collector@.service    # template that runs the collector
+│   ├── collector@.service
+│   └── test-app.service
+├── tests/
+│   ├── bad-config.md
+│   └── port-conflict.md
 ├── samples/
-│   └── sample-report.txt     # cleaned example report
-├── .gitignore
+│   └── sample-report.txt
 └── README.md
 ```
 
 ## Requirements
-- Linux with systemd (developed on Ubuntu)
-- Bash and `sudo` access
-- A user allowed to read the system journal
+Ubuntu or another Linux with systemd, Bash and `sudo` access.
 
 ## Setup
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/iam-hemanthkumar/linux-incident-recorder.git
-   cd linux-incident-recorder
-   ```
-2. In both files in `systemd/`, change `User=` and the `ExecStart=` path to match your system.
-3. Install:
-   ```bash
-   chmod +x src/*.sh
-   sudo cp systemd/*.service /etc/systemd/system/
-   sudo systemctl daemon-reload
-   ```
+```bash
+git clone https://github.com/iam-hemanthkumar/linux-incident-recorder.git
+cd linux-incident-recorder
+```
+Change `User=` and `ExecStart=` in `systemd/*.service` to match your system, then:
+```bash
+chmod +x src/*.sh
+sudo cp systemd/*.service /etc/systemd/system/
+sudo systemctl daemon-reload
+```
 
 ## Usage
-Start the test service, then force it to fail:
 ```bash
 sudo systemctl start test-app
 sudo systemctl kill -s SIGKILL test-app
 ls -l reports/
 ```
 
-To run the collector by hand:
-```bash
-bash src/collector.sh test-app
-```
-
-To monitor another service, add this under its `[Unit]` section, then reload systemd:
-```ini
-OnFailure=collector@%N.service
-```
-
-## Sample Report
-See [samples/sample-report.txt](samples/sample-report.txt).
+## Tested Failures
+- Process killed (see the [sample report](samples/sample-report.txt))
+- [Bad configuration](tests/bad-config.md)
+- [Port conflict](tests/port-conflict.md)
 
 ## Security
 - New reports are readable only by their owner
@@ -92,8 +73,6 @@ See [samples/sample-report.txt](samples/sample-report.txt).
 - Reacts to service failures, not high resource usage
 - The snapshot is taken just after the failure
 - Redaction does not catch every form of secret
-- Process names for other users' ports may be missing
-
 
 ## Author
 **Marada Hemanth Kumar** · [GitHub](https://github.com/iam-hemanthkumar)
