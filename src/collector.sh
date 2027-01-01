@@ -56,4 +56,7 @@ ps aux --sort=-%mem | head -n 10 >> "$report_file" 2>&1 || true
 
 printf '\n==== COLLECTION COMPLETE ====\n' >> "$report_file"
 
+# Replace values after password=, token= or secret= (any letter case)
+sed -i -E 's/(password|token|secret)=[^[:space:]]+/\1=REDACTED/gI' "$report_file"
+
 echo "Report saved: $report_file"
