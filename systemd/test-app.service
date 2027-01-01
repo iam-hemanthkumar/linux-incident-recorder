@@ -1,5 +1,6 @@
 [Unit]
 Description=Test app for Linux Incident Recorder
+OnFailure=collector@%N.service
 
 [Service]
 Type=simple

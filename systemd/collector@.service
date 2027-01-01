@@ -1,0 +1,7 @@
+[Unit]
+Description=Automatic Trigger for Linux Incident Recorder
+
+[Service]
+Type=oneshot
+User=hemanth
+ExecStart=/home/hemanth/projects/linux-project/incident-recorder/src/collector.sh %i
